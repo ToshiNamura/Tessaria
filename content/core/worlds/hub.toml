@@ -1,0 +1,5 @@
+id = "tessaria:world/hub"
+displayNameKey = "world.hub.name"
+kind = "hub"
+sizeInChunks = [4, 4]
+biomes = ["tessaria:biome/meadow"]

@@ -1,0 +1,24 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!-- Тесты: используются с M0. -->
+  <ItemGroup Label="Testing">
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+
+  <!--
+    Запланированные зависимости. Версии зафиксированы 2026-12-01 и уже используются
+    в центральном управлении пакетами; ссылки на них добавляются в вехах M1-M7.
+  -->
+  <ItemGroup Label="Planned">
+    <PackageVersion Include="Avalonia" Version="12.2.1" />
+    <PackageVersion Include="Silk.NET.Input" Version="2.23.0" />
+    <PackageVersion Include="Silk.NET.OpenGL" Version="2.23.0" />
+    <PackageVersion Include="Silk.NET.Windowing" Version="2.23.0" />
+    <PackageVersion Include="Tomlyn" Version="2.11.1" />
+  </ItemGroup>
+
+</Project>

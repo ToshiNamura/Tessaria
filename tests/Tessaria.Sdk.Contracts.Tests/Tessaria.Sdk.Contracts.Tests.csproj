@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Tessaria.Sdk.Contracts.Tests</RootNamespace>
+    <AssemblyName>Tessaria.Sdk.Contracts.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\sdk\Tessaria.Sdk.Contracts\Tessaria.Sdk.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

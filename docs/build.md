@@ -1,0 +1,85 @@
+# Сборка и тесты
+
+## Требования
+
+| Инструмент | Версия | Примечание |
+|---|---|---|
+| .NET SDK | 11.0.100 | Зафиксирован в [global.json](../global.json), `rollForward: latestFeature` |
+| Целевой рантайм | .NET 10 | `TargetFramework = net10.0` (LTS) |
+| ОС | Windows 10/11 x64, Linux x64 | macOS не целевая на M0–M3 |
+| Git | 2.x | |
+
+## Команды
+
+```powershell
+# Сборка всего решения
+dotnet build Tessaria.slnx -c Debug
+
+# Тесты (Microsoft.Testing.Platform)
+dotnet test
+
+# Запуск заглушек
+dotnet run --project server\Tessaria.Server
+dotnet run --project client\Tessaria.Client
+dotnet run --project launcher\Tessaria.Launcher
+
+# Форматирование
+dotnet format Tessaria.slnx
+```
+
+Обёртки:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
+```
+
+## Устройство сборки
+
+- `Directory.Build.props` задаёт общие свойства: `net10.0`, nullable, предупреждения как
+  ошибки, детерминированную сборку, версию `0.1.0`.
+- `Directory.Packages.props` — центральное управление версиями пакетов. В проектах
+  указывается только `PackageReference` без `Version`.
+- Решение `Tessaria.slnx` — формат .slnx (поддерживается .NET SDK 10+ и актуальными IDE).
+
+## Тесты
+
+Проект `tests/Tessaria.Sdk.Contracts.Tests` использует xunit.v3 как приложение
+Microsoft.Testing.Platform. Режим `dotnet test` включается секцией в `global.json`:
+
+```json
+"test": { "runner": "Microsoft.Testing.Platform" }
+```
+
+Если `dotnet test` сообщает *«Testing with VSTest target is no longer supported»*,
+значит секция `test` отсутствует или SDK старше 10: VSTest-режим для MTP на .NET 10+
+отключён.
+
+Запуск конкретного теста:
+
+```powershell
+dotnet test -- --filter-method "*ContentIdTests*"
+```
+
+## CI
+
+`.github/workflows/ci.yml` собирает и тестирует решение на `windows-latest` и
+`ubuntu-latest` в конфигурации `Release`. Версия SDK берётся из `global.json`.
+
+Локальная проверка перед PR:
+
+```powershell
+dotnet build Tessaria.slnx -c Release
+dotnet test -c Release
+dotnet format Tessaria.slnx --verify-no-changes
+```
+
+## Диагностика
+
+| Симптом | Причина и решение |
+|---|---|
+| `error NU1008: версия пакета задана в проекте` | Версия указана в `PackageReference`; перенесите её в `Directory.Packages.props` |
+| `error NU1507` | Несколько источников NuGet; оставьте только `nuget.org` |
+| `Не удалось найти решение или каталог "Tessaria.sln"` | Решение имеет расширение `.slnx` |
+| Тесты не находятся | Проект должен иметь `OutputType=Exe` и ссылку на `xunit.v3` |
+| Кириллица в консоли «кракозябрами» | Запускайте `chcp 65001` или PowerShell 7 |

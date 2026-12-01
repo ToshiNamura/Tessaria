@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/engine/">
+    <Project Path="engine/Tessaria.Engine/Tessaria.Engine.csproj" />
+  </Folder>
+  <Folder Name="/sdk/">
+    <Project Path="sdk/Tessaria.Sdk.Contracts/Tessaria.Sdk.Contracts.csproj" />
+    <Project Path="sdk/Tessaria.Sdk.Cli/Tessaria.Sdk.Cli.csproj" />
+    <Project Path="sdk/Tessaria.Sdk.Studio/Tessaria.Sdk.Studio.csproj" />
+  </Folder>
+  <Folder Name="/server/">
+    <Project Path="server/Tessaria.Server/Tessaria.Server.csproj" />
+  </Folder>
+  <Folder Name="/client/">
+    <Project Path="client/Tessaria.Client/Tessaria.Client.csproj" />
+  </Folder>
+  <Folder Name="/launcher/">
+    <Project Path="launcher/Tessaria.Launcher/Tessaria.Launcher.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tessaria.Sdk.Contracts.Tests/Tessaria.Sdk.Contracts.Tests.csproj" />
+  </Folder>
+</Solution>

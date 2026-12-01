@@ -1,0 +1,5 @@
+id = "tessaria:block/dirt"
+displayNameKey = "block.dirt.name"
+hardness = 0.6
+opaque = true
+texture = "tessaria:texture/dirt"

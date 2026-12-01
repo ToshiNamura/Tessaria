@@ -1,0 +1,54 @@
+name: Предложение
+description: Новая функциональность или изменение поведения
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решаем
+      description: Опишите ситуацию игрока или разработчика, а не готовое решение
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+      description: Что ещё рассматривали и почему это хуже
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - Движок
+        - SDK и инструменты
+        - Сервер
+        - Клиент
+        - Лаунчер
+        - Контент и дизайн
+        - Процесс и документация
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Предполагаемая веха
+      options:
+        - M0 — Инфраструктура
+        - M1 — Окно, мир, игрок
+        - M2 — Миры и биомы
+        - M3 — Сеть
+        - M4 — Бой и класс
+        - M5 — Снаряжение и данжи
+        - M6 — Маунты и аллаи
+        - M7 — Studio и релиз
+        - После M7

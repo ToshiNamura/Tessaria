@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Tessaria.Sdk.Contracts</RootNamespace>
+    <AssemblyName>Tessaria.Sdk.Contracts</AssemblyName>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,6 @@
+id = "tessaria:world/test_island"
+displayNameKey = "world.test_island.name"
+kind = "island"
+seed = 20261201
+sizeInChunks = [8, 8]
+biomes = ["tessaria:biome/meadow"]

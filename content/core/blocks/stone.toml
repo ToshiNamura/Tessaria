@@ -1,0 +1,5 @@
+id = "tessaria:block/stone"
+displayNameKey = "block.stone.name"
+hardness = 1.5
+opaque = true
+texture = "tessaria:texture/stone"

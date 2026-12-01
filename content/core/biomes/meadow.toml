@@ -1,0 +1,6 @@
+id = "tessaria:biome/meadow"
+displayNameKey = "biome.meadow.name"
+surfaceBlock = "tessaria:block/grass"
+subsurfaceBlock = "tessaria:block/dirt"
+stoneBlock = "tessaria:block/stone"
+treeDensity = 0.02

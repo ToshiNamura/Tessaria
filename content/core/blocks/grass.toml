@@ -1,0 +1,5 @@
+id = "tessaria:block/grass"
+displayNameKey = "block.grass.name"
+hardness = 0.7
+opaque = true
+texture = "tessaria:texture/grass_top"

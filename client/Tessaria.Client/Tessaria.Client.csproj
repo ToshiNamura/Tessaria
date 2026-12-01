@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Tessaria.Client</RootNamespace>
+    <AssemblyName>Tessaria.Client</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\engine\Tessaria.Engine\Tessaria.Engine.csproj" />
+    <ProjectReference Include="..\..\sdk\Tessaria.Sdk.Contracts\Tessaria.Sdk.Contracts.csproj" />
+    <ProjectReference Include="..\..\server\Tessaria.Server\Tessaria.Server.csproj" />
+  </ItemGroup>
+
+</Project>

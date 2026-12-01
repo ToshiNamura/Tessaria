@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Правила участия
+    url: https://github.com/ToshiNamura/Tessaria/blob/main/CONTRIBUTING.md
+    about: Как предложить изменение и какие материалы нельзя присылать
+  - name: Лицензирование и авторские права
+    url: https://github.com/ToshiNamura/Tessaria/blob/main/docs/licensing.md
+    about: Правила по ассетам, товарным знакам и источникам
