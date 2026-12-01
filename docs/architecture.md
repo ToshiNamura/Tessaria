@@ -52,7 +52,7 @@
 | Graphics | OpenGL 4.6: буферы, шейдеры, текстуры, атлас, фреймбуферы | M1 |
 | Audio | Воспроизведение музыки и эффектов | M4 |
 | ECS | Сущности, компоненты, системы, тики | M1 |
-| Assets | Загрузка контента, кэш, паки | M1 |
+| Assets | Загрузка контента из архивов `.tpa`, кэш, паки | M1 |
 | Net | Транспорт, сериализация, репликация | M3 |
 
 ## Сценарии запуска
@@ -78,9 +78,11 @@ content/*.toml  ──►  Sdk.Contracts (модель)  ──►  валида
 
 Идентификаторы контента строгие: `namespace:path` (см.
 [ContentId](../sdk/Tessaria.Sdk.Contracts/Content/ContentId.cs)). Ядро игры использует
-пространство имён `tessaria`; моды — собственное.
+пространство имён `tessaria`; моды — собственное. Ассеты поставляются в архивах
+`.tpa` и читаются движком напрямую — см. [design/assets.md](design/assets.md).
 
 ## Открытые вопросы (ведутся как ADR)
 
 - [ADR-0009](adr/0009-avalonia-for-sdk-studio.md) — Avalonia для Studio.
 - [ADR-0010](adr/0010-own-binary-protocol-over-udp.md) — собственный протокол поверх UDP.
+- [ADR-0011](adr/0011-asset-archive-format.md) — формат архива ассетов `.tpa`.

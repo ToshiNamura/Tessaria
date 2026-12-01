@@ -17,6 +17,7 @@ ADR фиксирует значимое решение: контекст, сам
 | [0008](0008-xunit-v3-mtp-testing.md) | Тесты: xunit.v3 и Microsoft.Testing.Platform | Accepted |
 | [0009](0009-avalonia-for-sdk-studio.md) | Avalonia для SDK Studio | Proposed |
 | [0010](0010-own-binary-protocol-over-udp.md) | Собственный протокол поверх UDP | Proposed |
+| [0011](0011-asset-archive-format.md) | Формат архива ассетов (.tpa) | Proposed |
 
 ## Шаблон
 

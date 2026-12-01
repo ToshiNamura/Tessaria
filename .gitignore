@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Raw wiki research dumps (CC BY-SA, never committed)
+research-raw/

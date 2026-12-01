@@ -85,7 +85,11 @@ biomes = ["tessaria:biome/meadow"]
 1. `dotnet run --project sdk\Tessaria.Sdk.Cli -- validate content` — проверка
    идентификаторов, ссылок и обязательных полей (появится в M1).
 2. CI запускает проверку на каждом PR, затрагивающем `content/`.
-3. Упаковка в контент-пак — M7, с манифестом и контрольной суммой.
+3. Ассеты упаковываются в архив `.tpa` (см. [design/assets.md](design/assets.md)):
+   - `dotnet run --project sdk\Tessaria.Sdk.Cli -- pack content -o game.tpa` (M1);
+   - `unpack`, `list`, `verify` — для отладки и проверки целостности.
+4. Контент-паки (M7) — тот же контейнер с внешним манифестом: id, версия,
+   зависимости, хэши, опциональная подпись.
 
 ## Требования к ассетам
 

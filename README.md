@@ -66,4 +66,5 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 
 ## Лицензия
 
-Код — [MIT](LICENSE). Игровые ассеты — CC BY-SA 4.0, если рядом с файлом не указано иное.
+Код — [BSD 3-Clause](LICENSE). Игровые ассеты — CC BY-SA 4.0, если рядом с файлом не
+указано иное.
