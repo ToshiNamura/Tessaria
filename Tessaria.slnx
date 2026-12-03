@@ -17,6 +17,7 @@
     <Project Path="launcher/Tessaria.Launcher/Tessaria.Launcher.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Tessaria.Engine.Tests/Tessaria.Engine.Tests.csproj" />
     <Project Path="tests/Tessaria.Sdk.Contracts.Tests/Tessaria.Sdk.Contracts.Tests.csproj" />
   </Folder>
 </Solution>
