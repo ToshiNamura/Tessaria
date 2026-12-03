@@ -8,4 +8,7 @@
 - Проект обязан быть исполняемым (`OutputType=Exe`) и добавлен в `Tessaria.slnx`,
   иначе CI его не запустит.
 
-Сейчас есть `Tessaria.Sdk.Contracts.Tests` (идентификаторы контента).
+Сейчас есть:
+
+- `Tessaria.Engine.Tests` — логирование движка;
+- `Tessaria.Sdk.Contracts.Tests` — идентификаторы и загрузчик контента.
