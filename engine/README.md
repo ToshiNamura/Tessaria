@@ -11,5 +11,9 @@
 - `Tessaria.Engine.Logging` — структурированный журнал: `GameLogger` с уровнями,
   плейсхолдерами `{Key}` и маскированием секретных значений, приёмники через
   `ILogSink` (`ConsoleLogSink` — консоль).
+- `Tessaria.Engine.App.AppHost` — композиционный корень на
+  `Microsoft.Extensions.Hosting`: конфигурация (appsettings + переменные окружения +
+  аргументы), регистрация логирования, корректное завершение по Ctrl+C. Server,
+  Client и Launcher запускаются через него.
 
 Окно, ввод и графика появятся в вехе M1.
