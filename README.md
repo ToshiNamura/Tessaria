@@ -64,6 +64,13 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 См. [CONTRIBUTING.md](CONTRIBUTING.md). Задачи и вехи описаны в
 [.github/planning/plan.json](.github/planning/plan.json) и публикуются в GitHub Issues.
 
+## Ссылки
+
+- Репозиторий: https://github.com/ToshiNamura/Tessaria
+- Задачи: https://github.com/ToshiNamura/Tessaria/issues
+- Обсуждение решений: [docs/adr/](docs/adr/)
+- Источники исследования: [docs/sources.md](docs/sources.md)
+
 ## Лицензия
 
 Код — [BSD 3-Clause](LICENSE). Игровые ассеты — CC BY-SA 4.0, если рядом с файлом не

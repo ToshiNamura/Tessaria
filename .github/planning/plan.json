@@ -2,7 +2,7 @@
     "repository":  {
                        "owner":  "ToshiNamura",
                        "name":  "Tessaria",
-                       "visibility":  "private",
+                       "visibility":  "public",
                        "description":  "Открытая воксельная MMO-песочница: движок, SDK, сервер, клиент и лаунчер",
                        "topics":  [
                                       "voxel",
