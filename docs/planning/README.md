@@ -18,6 +18,21 @@ push protection.
 Файл можно править вручную и ревьюить в PR. Человекочитаемая сводка вех — в
 [roadmap.md](../roadmap.md).
 
+## Карта метаданных GitHub
+
+| Путь | Назначение |
+|---|---|
+| [.github/workflows/ci.yml](../../.github/workflows/ci.yml) | Сборка, форматирование и тесты на Windows и Linux |
+| [.github/planning/plan.json](../../.github/planning/plan.json) | Единый источник вех, меток и задач |
+| [.github/ISSUE_TEMPLATE/](../../.github/ISSUE_TEMPLATE/) | Формы для дефектов и предложений |
+| [.github/PULL_REQUEST_TEMPLATE.md](../../.github/PULL_REQUEST_TEMPLATE.md) | Чек-лист PR, включая права на материалы |
+| [.github/dependabot.yml](../../.github/dependabot.yml) | Обновление NuGet-пакетов и Actions |
+
+Задачи и вехи не создаются вручную: их состав описан в `planning/plan.json`, а импорт
+выполняет `scripts/publish-github.ps1`. Так план остаётся в репозитории и ревьюится как
+код. Отдельного `README.md` в каталоге `.github` нет намеренно: он конфликтовал с
+корневым README репозитория на странице проекта.
+
 ## Публикация в GitHub
 
 ```powershell
