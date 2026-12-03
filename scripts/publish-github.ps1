@@ -33,13 +33,20 @@ function Invoke-Gh
         [string[]]$Arguments
     )
 
-    $output = & gh @Arguments 2>&1
-    if ($LASTEXITCODE -ne 0)
+    # PowerShell 5.1 превращает вывод gh в stderr (например, прогресс git push)
+    # в ErrorRecord; временно отключаем Stop, чтобы не падать на штатном выводе.
+    $previousPreference = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $output = ((& gh @Arguments 2>&1 | ForEach-Object { "$_" }) -join "`n")
+    $exitCode = $LASTEXITCODE
+    $ErrorActionPreference = $previousPreference
+
+    if ($exitCode -ne 0)
     {
-        throw "Команда 'gh $($Arguments -join ' ')' завершилась с кодом $LASTEXITCODE`n$output"
+        throw "Команда 'gh $($Arguments -join ' ')' завершилась с кодом $exitCode`n$output"
     }
 
-    return ($output | Out-String).Trim()
+    return $output.Trim()
 }
 
 $planText = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $PlanPath), [System.Text.Encoding]::UTF8)
@@ -94,11 +101,6 @@ if (-not $repositoryExists)
             '--remote', 'origin'
         )
 
-        foreach ($topic in $plan.repository.topics)
-        {
-            $createArguments += @('--topic', $topic)
-        }
-
         if ($Push)
         {
             $createArguments += '--push'
@@ -114,6 +116,15 @@ if (-not $repositoryExists)
 else
 {
     Write-Step "Репозиторий $fullName уже существует"
+}
+
+foreach ($topic in $plan.repository.topics)
+{
+    Write-Step "Топик $topic"
+    if (-not $DryRun)
+    {
+        Invoke-Gh -Arguments @('repo', 'edit', $fullName, '--add-topic', $topic) | Out-Null
+    }
 }
 
 # --- Метки ---------------------------------------------------------------
