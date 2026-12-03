@@ -8,6 +8,7 @@
 | [conventions.md](conventions.md) | Стиль кода, Git, формат контента |
 | [build.md](build.md) | Сборка, тесты, CI, диагностика |
 | [licensing.md](licensing.md) | Авторские права, ассеты, товарные знаки |
+| [asset-metadata-template.md](asset-metadata-template.md) | Шаблон метаданных ассета |
 | [sources.md](sources.md) | Источники исследования и правила их использования |
 | [content.md](content.md) | Контентный пайплайн, TOML, идентификаторы |
 | [research/](research/) | Выжимки по системам игры-вдохновения со ссылками |
