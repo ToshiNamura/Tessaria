@@ -75,6 +75,23 @@ dotnet test -c Release
 dotnet format Tessaria.slnx --verify-no-changes
 ```
 
+## Зависимости и обновления
+
+- Версии NuGet-пакетов живут **только** в `Directory.Packages.props` (центральное
+  управление). В проектах указывается `PackageReference` без `Version`.
+- `dependabot.yml` открывает PR на обновления NuGet и GitHub Actions: weekly,
+  до 5 открытых PR, minor/patch объединяются в один PR-группу.
+- Обновлённые версии Actions проверяются самим dependabot-веткой: PR мержится,
+  только если его CI зелёный.
+- Ручное обновление пакета:
+  1. Проверить доступные версии: `dotnet list package --outdated`.
+  2. Обновить версию в `Directory.Packages.props`.
+  3. `dotnet restore && dotnet build Tessaria.slnx -c Release && dotnet test -c Release`.
+  4. Оформить ветку `chore(deps)/...` и PR; зафиксировать в описании, что проверено.
+- Major-обновления пакетов не применяются автоматически: их оценивают отдельно
+  (breaking changes, новое API) и при необходимости заводят задачу с меткой
+  `area:build`.
+
 ## Диагностика
 
 | Симптом | Причина и решение |
