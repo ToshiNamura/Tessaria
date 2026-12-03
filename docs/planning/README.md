@@ -1,5 +1,12 @@
 # Планирование: Issues и Milestones
 
+## Состояние
+
+Репозиторий опубликован: **https://github.com/ToshiNamura/Tessaria** (public).
+Ветка `main` защищена: прямые push запрещены, изменения попадают только через
+pull request с зелёными CI-чеками (Windows + Ubuntu). Включены secret scanning и
+push protection.
+
 ## Источник истины
 
 План задач хранится в [`.github/planning/plan.json`](../../.github/planning/plan.json):
