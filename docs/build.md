@@ -63,8 +63,9 @@ dotnet test -- --filter-method "*ContentIdTests*"
 
 ## CI
 
-`.github/workflows/ci.yml` собирает и тестирует решение на `windows-latest` и
-`ubuntu-latest` в конфигурации `Release`. Версия SDK берётся из `global.json`.
+`.github/workflows/ci.yml` собирает, тестирует и проверяет форматирование решения на
+`windows-latest` и `ubuntu-latest` в конфигурации `Release`. Версия SDK берётся из
+`global.json`.
 
 Локальная проверка перед PR:
 
