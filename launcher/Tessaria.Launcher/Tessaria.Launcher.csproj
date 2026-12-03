@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\engine\Tessaria.Engine\Tessaria.Engine.csproj" />
     <ProjectReference Include="..\..\sdk\Tessaria.Sdk.Contracts\Tessaria.Sdk.Contracts.csproj" />
   </ItemGroup>
 
