@@ -36,6 +36,7 @@
 dotnet build Tessaria.slnx -c Debug
 dotnet test
 dotnet run --project server\Tessaria.Server
+dotnet run --project sdk\Tessaria.Sdk.Cli -- validate content
 ```
 
 Скрипты-обёртки:
