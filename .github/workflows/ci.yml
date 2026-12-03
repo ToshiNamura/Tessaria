@@ -45,3 +45,6 @@ jobs:
 
       - name: Test
         run: dotnet test -c Release --nologo
+
+      - name: Format
+        run: dotnet format Tessaria.slnx --verify-no-changes --no-restore
