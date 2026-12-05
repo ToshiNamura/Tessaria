@@ -17,7 +17,7 @@ public sealed class SilkGameWindow : IGameWindow
 
     public SilkGameWindow(WindowOptions options)
     {
-        SilkWindowOptions windowOptions = new()
+        SilkWindowOptions windowOptions = SilkWindowOptions.Default with
         {
             Title = options.Title,
             Size = new Vector2D<int>(options.Width, options.Height),
