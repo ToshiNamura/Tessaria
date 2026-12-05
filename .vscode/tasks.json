@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build (Debug)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "Tessaria.slnx", "-c", "Debug", "--nologo"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile",
+      "presentation": { "reveal": "silent" }
+    },
+    {
+      "label": "build (Release)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "Tessaria.slnx", "-c", "Release", "--nologo"],
+      "group": "build",
+      "problemMatcher": "$msCompile",
+      "presentation": { "reveal": "silent" }
+    },
+    {
+      "label": "test",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "--nologo"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "format: verify",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["format", "Tessaria.slnx", "--verify-no-changes", "--no-restore"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "validate content",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "sdk/Tessaria.Sdk.Cli", "--", "validate", "content"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run: server",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "server/Tessaria.Server"],
+      "isBackground": true,
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run: client (smoke)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "client/Tessaria.Client", "--", "--smoke"],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

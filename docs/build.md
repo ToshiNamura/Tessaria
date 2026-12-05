@@ -92,6 +92,25 @@ dotnet format Tessaria.slnx --verify-no-changes
   (breaking changes, новое API) и при необходимости заводят задачу с меткой
   `area:build`.
 
+## Visual Studio Code
+
+Рекомендуемые расширения заданы в `.vscode/extensions.json`: C# Dev Kit,
+.NET Runtime и EditorConfig — VS Code предложит их при первом открытии папки.
+
+Готовые задачи (Terminal → Run Task... или `Ctrl+Shift+B` для сборки по умолчанию):
+
+| Задача | Действие |
+|---|---|
+| `build (Debug)` / `build (Release)` | сборка решения |
+| `test` | запуск всех тестов |
+| `format: verify` | проверка форматирования |
+| `validate content` | проверка контента TOML |
+| `run: server` | запуск сервера в фоне |
+| `run: client (smoke)` | запуск клиента с авто-закрытием |
+
+Конфигурации запуска (Run and Debug): `Client`, `Client (smoke)`, `Server`,
+`SDK CLI: validate content` — с предварительной сборкой Debug.
+
 ## Диагностика
 
 | Симптом | Причина и решение |
